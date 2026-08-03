@@ -9,28 +9,28 @@ const testimonials = [
     role: 'Dueño de Pizzería Don Martín',
     text: 'Nos armaron un sistema de pedidos online que nos cambió el negocio. Ahora recibimos el triple de pedidos y todo automatizado.',
     stars: 5,
-    color: 'neon-pink',
+    accent: 'var(--color-neon-pink)',
   },
   {
     name: 'Carolina Ruiz',
     role: 'Directora en Estudio Contable CR',
     text: 'La app para gestionar turnos de nuestros clientes fue exactamente lo que necesitábamos. Rápidos, profesionales y siempre disponibles.',
     stars: 5,
-    color: 'neon-cyan',
+    accent: 'var(--color-neon-cyan)',
   },
   {
     name: 'Diego Fernández',
     role: 'CEO de Logística Sur',
     text: 'Automatizaron nuestros reportes de flota y nos ahorraron 20 horas semanales de trabajo manual. Una inversión que se pagó sola.',
     stars: 5,
-    color: 'neon-green',
+    accent: 'var(--color-neon-green)',
   },
   {
     name: 'Lucía Martínez',
     role: 'Fundadora de Tienda Lulú',
     text: 'Mi tienda online quedó hermosa y vende sola. El soporte post-lanzamiento es increíble, siempre están ahí.',
     stars: 5,
-    color: 'neon-purple',
+    accent: 'var(--color-neon-purple)',
   },
 ]
 
@@ -99,7 +99,7 @@ export default function Testimonials() {
                 </p>
 
                 <div>
-                  <p className={`font-bold text-${t.color} text-lg`}>{t.name}</p>
+                  <p className="font-bold text-lg" style={{ color: t.accent }}>{t.name}</p>
                   <p className="text-gray-500 text-sm">{t.role}</p>
                 </div>
               </motion.div>

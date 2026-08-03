@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
-import { Code, Smartphone, Zap, ArrowDown } from 'lucide-react'
-import Avatar3D from './Avatar3D'
+import { ArrowDown } from 'lucide-react'
+import Trebol3D from './Trebol3D'
 
 export default function Hero() {
   const brandName = 'El Trébol Rojo'
@@ -23,29 +23,6 @@ export default function Hero() {
         animate={{ scale: [1, 1.5, 1] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
       />
-
-      {/* Floating icons */}
-      <motion.div
-        className="absolute top-1/4 left-[10%] text-neon-pink/30"
-        animate={{ y: [0, -20, 0], rotate: [0, 10, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <Code size={48} />
-      </motion.div>
-      <motion.div
-        className="absolute top-1/3 right-[10%] text-neon-cyan/30"
-        animate={{ y: [0, 20, 0], rotate: [0, -10, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-      >
-        <Smartphone size={40} />
-      </motion.div>
-      <motion.div
-        className="absolute bottom-1/3 left-[15%] text-neon-green/30"
-        animate={{ y: [0, -15, 0], rotate: [0, 15, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-      >
-        <Zap size={36} />
-      </motion.div>
 
       {/* Grid background */}
       <div className="absolute inset-0 opacity-[0.03]" style={{
@@ -260,14 +237,14 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Avatar side */}
+        {/* Trébol protagonista */}
         <motion.div
           className="flex-1 flex justify-center"
           initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ delay: 0.8, duration: 1, type: 'spring' }}
         >
-          <Avatar3D />
+          <Trebol3D />
         </motion.div>
       </div>
 

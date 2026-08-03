@@ -2,14 +2,15 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
 import { ScaleIn } from './AnimatedText'
 
+// accent como CSS var + estilo inline (Tailwind 4 no genera text-${color} dinámico)
 const stats = [
-  { value: 50, suffix: '+', label: 'Proyectos entregados', color: 'neon-pink' },
-  { value: 30, suffix: '+', label: 'Clientes satisfechos', color: 'neon-cyan' },
-  { value: 3, suffix: ' años', label: 'De experiencia', color: 'neon-green' },
-  { value: 99, suffix: '%', label: 'Satisfacción', color: 'neon-purple' },
+  { value: 50, suffix: '+', label: 'Proyectos entregados', accent: 'var(--color-neon-pink)' },
+  { value: 30, suffix: '+', label: 'Clientes satisfechos', accent: 'var(--color-neon-cyan)' },
+  { value: 3, suffix: ' años', label: 'De experiencia', accent: 'var(--color-neon-green)' },
+  { value: 99, suffix: '%', label: 'Satisfacción', accent: 'var(--color-neon-purple)' },
 ]
 
-function AnimatedNumber({ target, suffix, isInView, color }) {
+function AnimatedNumber({ target, suffix, isInView, accent }) {
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -28,7 +29,8 @@ function AnimatedNumber({ target, suffix, isInView, color }) {
 
   return (
     <motion.span
-      className={`text-5xl md:text-6xl font-bold text-${color}`}
+      className="text-5xl md:text-6xl font-bold"
+      style={{ color: accent }}
       initial={{ scale: 0.5 }}
       animate={isInView ? { scale: 1 } : {}}
       transition={{ type: 'spring', stiffness: 100 }}
@@ -69,7 +71,7 @@ export default function Stats() {
                 target={stat.value}
                 suffix={stat.suffix}
                 isInView={isInView}
-                color={stat.color}
+                accent={stat.accent}
               />
               <p className="text-gray-500 text-sm mt-2">{stat.label}</p>
             </motion.div>

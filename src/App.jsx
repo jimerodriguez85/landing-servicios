@@ -6,21 +6,17 @@ import ThemeToggle from './components/ThemeToggle'
 import VisitorCounter from './components/VisitorCounter'
 import Hero from './components/Hero'
 import Services from './components/Services'
-import Portfolio from './components/Portfolio'
-import Showcase from './components/Showcase'
 import Disenos3D from './components/Disenos3D'
-import TechStack from './components/TechStack'
+import Portfolio from './components/Portfolio'
 import Stats from './components/Stats'
+import TechStack from './components/TechStack'
 import Testimonials from './components/Testimonials'
 import AboutMe from './components/AboutMe'
-// import Pricing from './components/Pricing'
-import Blog from './components/Blog'
+import Coverage from './components/Coverage'
 import ContactForm from './components/ContactForm'
 import WhatsAppButton from './components/WhatsAppButton'
 import Chatbot from './components/Chatbot'
 import EasterEgg from './components/EasterEgg'
-import PostGenerator from './components/PostGenerator'
-import Coverage from './components/Coverage'
 import Footer from './components/Footer'
 
 export default function App() {
@@ -37,20 +33,25 @@ export default function App() {
         <VisitorCounter />
         <EasterEgg />
 
+        {/* 1. Gancho */}
         <Hero />
+
+        {/* 2. Qué hacemos */}
         <Services />
-        <Portfolio />
-        <Showcase />
         <Disenos3D />
-        <TechStack />
+
+        {/* 3. Prueba: trabajos reales + números + tecnología + voz de clientes */}
+        <Portfolio />
         <Stats />
+        <TechStack />
         <Testimonials />
+
+        {/* 4. Quiénes somos y dónde llegamos */}
         <AboutMe />
-        {/* <Pricing /> */}
-        <Blog />
-        <PostGenerator />
-        <ContactForm />
         <Coverage />
+
+        {/* 5. Contacto */}
+        <ContactForm />
         <Footer />
 
         <WhatsAppButton />

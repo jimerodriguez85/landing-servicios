@@ -3,70 +3,70 @@ import { useRef } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { RevealText } from './AnimatedText'
 
+// Proyectos reales. Cuando tengas el screenshot, agregá `image: '/proyectos/x.png'`
+// (poné el archivo en /public/proyectos/) y la tarjeta lo muestra sola.
 const projects = [
   {
     title: 'Gestión de Alquileres',
-    description: 'Sistema completo para administrar propiedades, contratos, pagos de alquiler, servicios (luz, gas, internet), ajuste IPC automático, reclamos con fotos y notificaciones por WhatsApp.',
+    description: 'Sistema completo para administrar propiedades, contratos, pagos, servicios, ajuste IPC automático, reclamos con fotos y notificaciones por WhatsApp.',
     tech: ['SvelteKit', 'Prisma', 'SQLite', 'Tailwind'],
     gradient: 'from-neon-pink to-neon-purple',
-    mockupType: 'desktop',
+    image: null,
+    link: null,
   },
   {
     title: 'ClipWise',
-    description: 'Editor de video con inteligencia artificial. Corte automático de silencios, generación de subtítulos y recorte inteligente. App de escritorio multiplataforma.',
+    description: 'Editor de video con IA: corte automático de silencios, generación de subtítulos y recorte inteligente. App de escritorio multiplataforma.',
     tech: ['React', 'Electron', 'Python', 'IA'],
     gradient: 'from-neon-cyan to-neon-green',
-    mockupType: 'desktop',
+    image: null,
+    link: null,
   },
   {
-    title: 'CuidarT - Control Salud',
-    description: 'Plataforma de seguimiento de salud con registro de turnos, medicamentos, estudios y recordatorios automáticos.',
+    title: 'CuidarT · Control Salud',
+    description: 'Plataforma de seguimiento de salud: turnos, medicamentos, estudios y recordatorios automáticos.',
     tech: ['React', 'Node.js', 'SQLite'],
     gradient: 'from-neon-purple to-neon-pink',
-    mockupType: 'mobile',
+    image: null,
+    link: null,
   },
 ]
 
-function DesktopMockup({ project }) {
+// Cover de marca elegante para cuando todavía no hay screenshot.
+function BrandedCover({ project }) {
   return (
-    <div className="w-full aspect-video rounded-lg border border-gray-700 bg-dark-bg overflow-hidden relative">
-      <div className="flex items-center gap-1.5 px-3 py-2 bg-gray-800/50 border-b border-gray-700">
-        <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
-        <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-        <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-        <div className="ml-3 flex-1 h-4 rounded bg-gray-700/50 max-w-[140px]" />
-      </div>
-      <div className={`absolute inset-0 mt-8 bg-gradient-to-br ${project.gradient} opacity-10`} />
-      <div className="p-4 mt-2 space-y-2">
-        <div className={`h-3 w-1/3 rounded bg-gradient-to-r ${project.gradient} opacity-40`} />
-        <div className="h-2 w-full rounded bg-gray-700/30" />
-        <div className="h-2 w-4/5 rounded bg-gray-700/30" />
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <div className="h-12 rounded bg-gray-700/20" />
-          <div className="h-12 rounded bg-gray-700/20" />
-          <div className="h-12 rounded bg-gray-700/20" />
-        </div>
-        <div className="mt-2 h-20 rounded bg-gray-800/30" />
-      </div>
-    </div>
-  )
-}
+    <div className={`relative w-full h-full bg-gradient-to-br ${project.gradient} overflow-hidden`}>
+      {/* Capa oscura para legibilidad */}
+      <div className="absolute inset-0 bg-dark-bg/70" />
 
-function MobileMockup({ project }) {
-  return (
-    <div className="w-32 h-56 mx-auto rounded-[1.5rem] border-2 border-gray-700 bg-dark-bg overflow-hidden relative">
-      <div className="absolute top-1 left-1/2 -translate-x-1/2 w-12 h-3 bg-gray-800 rounded-full" />
-      <div className={`absolute inset-1 mt-4 rounded-[1.2rem] bg-gradient-to-br ${project.gradient} opacity-10`} />
-      <div className="p-3 mt-5 space-y-1.5">
-        <div className={`h-2 w-2/3 rounded bg-gradient-to-r ${project.gradient} opacity-40`} />
-        <div className="h-1.5 w-full rounded bg-gray-700/30" />
-        <div className="h-1.5 w-3/4 rounded bg-gray-700/30" />
-        <div className="mt-2 h-16 rounded-lg bg-gray-800/30" />
-        <div className="flex gap-1">
-          <div className="h-5 flex-1 rounded bg-gray-700/20" />
-          <div className={`h-5 flex-1 rounded bg-gradient-to-r ${project.gradient} opacity-30`} />
-        </div>
-      </div>
+      {/* Patrón de puntos sutil */}
+      <div
+        className="absolute inset-0 opacity-[0.15]"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)',
+          backgroundSize: '18px 18px',
+        }}
+      />
+
+      {/* Monograma gigante del proyecto */}
+      <span
+        className={`absolute -bottom-6 -right-2 text-[8rem] font-black leading-none bg-gradient-to-br ${project.gradient} bg-clip-text text-transparent opacity-40 select-none`}
+      >
+        {project.title.charAt(0)}
+      </span>
+
+      {/* Mini trébol de marca (cohesión) */}
+      <svg viewBox="0 0 32 32" className="absolute top-4 left-4 w-6 h-6 opacity-80">
+        <circle cx="16" cy="9" r="7" fill="#ff4466" />
+        <circle cx="9" cy="20" r="7" fill="#ff4466" />
+        <circle cx="23" cy="20" r="7" fill="#ff4466" />
+        <rect x="14" y="19" width="4" height="10" rx="2" fill="#8b1a2b" />
+      </svg>
+
+      {/* Etiqueta */}
+      <span className="absolute bottom-3 left-4 text-xs font-medium tracking-wide text-white/70">
+        Caso real
+      </span>
     </div>
   )
 }
@@ -96,45 +96,58 @@ export default function Portfolio() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {projects.map((project, i) => (
-            <motion.div
-              key={project.title}
-              className="group bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-gray-600 transition-all cursor-pointer"
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              whileHover={{ y: -6 }}
-            >
-              {/* Mockup */}
-              <div className="mb-5">
-                {project.mockupType === 'desktop' ? (
-                  <DesktopMockup project={project} />
-                ) : (
-                  <MobileMockup project={project} />
-                )}
-              </div>
+          {projects.map((project, i) => {
+            const CardTag = project.link ? motion.a : motion.div
+            return (
+              <CardTag
+                key={project.title}
+                {...(project.link ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="group flex flex-col bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-gray-600 transition-colors cursor-pointer"
+                initial={{ opacity: 0, y: 50 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: i * 0.15 }}
+                whileHover={{ y: -6 }}
+              >
+                {/* Cover: imagen real si existe, si no el cover de marca */}
+                <div className="aspect-video w-full overflow-hidden">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={`Captura de ${project.title}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <BrandedCover project={project} />
+                  )}
+                </div>
 
-              <h3 className="text-white font-bold text-lg mb-2 group-hover:text-neon-cyan transition-colors flex items-center gap-2">
-                {project.title}
-                <ExternalLink size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-              </h3>
+                <div className="flex flex-col flex-1 p-6">
+                  <h3 className="text-white font-bold text-lg mb-2 group-hover:text-neon-cyan transition-colors flex items-center gap-2">
+                    {project.title}
+                    {project.link && (
+                      <ExternalLink size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                    )}
+                  </h3>
 
-              <p className="text-gray-500 text-sm leading-relaxed mb-4">
-                {project.description}
-              </p>
+                  <p className="text-gray-500 text-sm leading-relaxed mb-4 flex-1">
+                    {project.description}
+                  </p>
 
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="px-2.5 py-1 rounded-lg bg-dark-bg border border-dark-border text-gray-400 text-xs"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2.5 py-1 rounded-lg bg-dark-bg border border-dark-border text-gray-400 text-xs"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </CardTag>
+            )
+          })}
         </div>
       </div>
     </section>
