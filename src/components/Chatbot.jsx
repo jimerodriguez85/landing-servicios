@@ -12,6 +12,10 @@ const FAQ = [
     a: 'Una landing page la entregamos en 7 días. Proyectos más complejos entre 2 a 8 semanas según el alcance.',
   },
   {
+    q: '¿Hacen diseños 3D?',
+    a: '¡Sí! Diseñamos y modelamos en 3D a medida: piezas, llaveros, prototipos, figuras y objetos personalizados. Es un servicio a medida — escribinos por WhatsApp y te pasamos el presupuesto. 🧩',
+  },
+  {
     q: '¿Hacen apps móviles?',
     a: 'Sí, desarrollamos apps nativas y multiplataforma para iOS y Android. Usamos React Native para optimizar tiempos.',
   },
@@ -107,8 +111,14 @@ export default function Chatbot() {
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-dark-border bg-dark-bg">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-neon-purple/20 flex items-center justify-center">
-                  <span className="text-sm">🍀</span>
+                <div className="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center">
+                  {/* Trébol rojo de marca (no el emoji verde) */}
+                  <svg viewBox="0 0 32 32" className="w-5 h-5">
+                    <circle cx="16" cy="9" r="7" fill="#ff4466" />
+                    <circle cx="9" cy="20" r="7" fill="#ff4466" />
+                    <circle cx="23" cy="20" r="7" fill="#ff4466" />
+                    <rect x="14" y="19" width="4" height="10" rx="2" fill="#8b1a2b" />
+                  </svg>
                 </div>
                 <div>
                   <p className="text-white text-sm font-semibold">El Trébol Rojo</p>
@@ -151,7 +161,7 @@ export default function Chatbot() {
               {showSuggestions && (
                 <div className="space-y-2 pt-2">
                   <p className="text-gray-600 text-xs">Preguntas frecuentes:</p>
-                  {FAQ.slice(0, 3).map((faq) => (
+                  {FAQ.slice(0, 4).map((faq) => (
                     <button
                       key={faq.q}
                       onClick={() => handleFAQ(faq)}
