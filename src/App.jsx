@@ -8,6 +8,7 @@ import Hero from './components/Hero'
 import Services from './components/Services'
 import Portfolio from './components/Portfolio'
 import Showcase from './components/Showcase'
+import Disenos3D from './components/Disenos3D'
 import TechStack from './components/TechStack'
 import Stats from './components/Stats'
 import Testimonials from './components/Testimonials'
@@ -40,6 +41,7 @@ export default function App() {
         <Services />
         <Portfolio />
         <Showcase />
+        <Disenos3D />
         <TechStack />
         <Stats />
         <Testimonials />

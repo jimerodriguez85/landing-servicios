@@ -1,32 +1,36 @@
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { Globe, Smartphone, Bot, Server } from 'lucide-react'
-import { RevealText, SlideIn } from './AnimatedText'
+import { RevealText } from './AnimatedText'
+
+// El color se pasa como CSS var y se tinta con color-mix inline.
+// NO usar clases dinámicas tipo `bg-${color}/10`: Tailwind 4 no las genera.
+const tint = (accent, pct) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`
 
 const services = [
   {
     icon: Globe,
     title: 'Desarrollo Web',
     description: 'Sitios web y plataformas modernas, rápidas y responsivas que destacan tu marca.',
-    color: 'neon-pink',
+    accent: 'var(--color-neon-pink)',
   },
   {
     icon: Smartphone,
     title: 'Apps Móviles',
     description: 'Aplicaciones nativas y multiplataforma para iOS y Android que tus usuarios aman.',
-    color: 'neon-cyan',
+    accent: 'var(--color-neon-cyan)',
   },
   {
     icon: Bot,
     title: 'Automatización',
     description: 'Automatizá procesos repetitivos y ahorrá tiempo con soluciones inteligentes.',
-    color: 'neon-green',
+    accent: 'var(--color-neon-green)',
   },
   {
     icon: Server,
     title: 'Software a Medida',
     description: 'Sistemas personalizados que se adaptan exactamente a lo que tu negocio necesita.',
-    color: 'neon-purple',
+    accent: 'var(--color-neon-purple)',
   },
 ]
 
@@ -35,6 +39,7 @@ function ServiceCard({ service, index }) {
   const isInView = useInView(ref, { once: true, margin: '-100px' })
 
   const directions = ['left', 'right', 'left', 'right']
+  const Icon = service.icon
 
   return (
     <motion.div
@@ -46,34 +51,39 @@ function ServiceCard({ service, index }) {
       whileHover={{ scale: 1.03, y: -8 }}
       whileTap={{ scale: 0.98 }}
     >
-      {/* Animated border gradient on hover */}
+      {/* Borde gradiente al hover */}
       <motion.div
         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
-          background: `linear-gradient(135deg, var(--color-${service.color}), transparent, var(--color-${service.color}))`,
+          background: `linear-gradient(135deg, ${service.accent}, transparent, ${service.accent})`,
           padding: '1px',
         }}
       />
       <div className="absolute inset-px rounded-2xl bg-dark-card group-hover:bg-dark-card/95 transition-colors" />
 
-      {/* Glow effect on hover */}
-      <div className={`absolute -top-20 -right-20 w-40 h-40 bg-${service.color}/0 group-hover:bg-${service.color}/10 rounded-full blur-3xl transition-all duration-700`} />
+      {/* Glow al hover */}
+      <div
+        className="absolute -top-20 -right-20 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-all duration-700"
+        style={{ background: tint(service.accent, 10) }}
+      />
 
       <div className="relative z-10">
         <motion.div
-          className={`inline-flex p-4 rounded-xl bg-${service.color}/10 text-${service.color} mb-5`}
+          className="inline-flex p-4 rounded-xl mb-5"
+          style={{ background: tint(service.accent, 10), color: service.accent }}
           whileHover={{ rotate: [0, -10, 10, 0], scale: 1.2 }}
           transition={{ duration: 0.5 }}
         >
-          <service.icon size={28} />
+          <Icon size={28} />
         </motion.div>
 
         <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
         <p className="text-gray-400 leading-relaxed">{service.description}</p>
 
-        {/* Arrow that appears on hover */}
+        {/* Flecha que aparece al hover */}
         <motion.span
-          className={`inline-block mt-4 text-${service.color} text-sm font-medium`}
+          className="inline-block mt-4 text-sm font-medium"
+          style={{ color: service.accent }}
           initial={{ opacity: 0, x: -10 }}
           whileHover={{ x: 5 }}
         >
