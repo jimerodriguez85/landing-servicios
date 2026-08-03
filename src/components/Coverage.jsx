@@ -3,8 +3,8 @@ import { useRef } from 'react'
 import { RevealText } from './AnimatedText'
 
 const ciudades = [
-  { nombre: 'Perito Moreno', desc: 'Base central', destacada: true },
-  { nombre: 'Las Heras', desc: 'Zona norte' },
+  { nombre: 'Las Heras', desc: 'Base central', destacada: true },
+  { nombre: 'Perito Moreno', desc: 'Zona oeste' },
   { nombre: 'Pico Truncado', desc: 'Zona norte' },
   { nombre: 'Los Antiguos', desc: 'Lago Buenos Aires' },
   { nombre: 'Gobernador Gregores', desc: 'Zona centro' },

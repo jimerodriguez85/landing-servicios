@@ -3,10 +3,10 @@ import SplashScreen from './components/SplashScreen'
 import Particles from './components/Particles'
 import NeonCursor from './components/NeonCursor'
 import ThemeToggle from './components/ThemeToggle'
-import VisitorCounter from './components/VisitorCounter'
 import Hero from './components/Hero'
 import Services from './components/Services'
-import Disenos3D from './components/Disenos3D'
+import Catalogo from './components/Catalogo'
+import Proceso from './components/Proceso'
 import Portfolio from './components/Portfolio'
 import Stats from './components/Stats'
 import TechStack from './components/TechStack'
@@ -30,7 +30,6 @@ export default function App() {
         <Particles />
         <NeonCursor />
         <ThemeToggle />
-        <VisitorCounter />
         <EasterEgg />
 
         {/* 1. Gancho */}
@@ -38,7 +37,8 @@ export default function App() {
 
         {/* 2. Qué hacemos */}
         <Services />
-        <Disenos3D />
+        <Catalogo />
+        <Proceso />
 
         {/* 3. Prueba: trabajos reales + números + tecnología + voz de clientes */}
         <Portfolio />

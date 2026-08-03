@@ -52,10 +52,12 @@ export default function CTA() {
                 Chatear por WhatsApp
               </a>
               <a
-                href="mailto:jime26rodriguez@gmail.com"
+                href="https://wa.me/542974734586"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 border border-gray-600 text-gray-300 font-semibold rounded-xl hover:border-neon-cyan hover:text-neon-cyan transition-colors"
               >
-                Enviar Email
+                Escribinos
                 <ArrowRight size={18} />
               </a>
             </motion.div>

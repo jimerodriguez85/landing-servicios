@@ -159,24 +159,6 @@ export default function ContactForm() {
               </div>
             </motion.a>
 
-            {/* Email */}
-            <motion.a
-              href="mailto:jime26rodriguez@gmail.com"
-              className="flex items-center gap-4 p-5 rounded-xl bg-dark-card border border-dark-border hover:border-neon-cyan/30 transition-all group"
-              whileHover={{ scale: 1.02, x: 4 }}
-            >
-              <div className="w-12 h-12 rounded-full bg-neon-cyan/10 flex items-center justify-center group-hover:bg-neon-cyan/20 transition-colors">
-                <svg viewBox="0 0 24 24" className="w-6 h-6 fill-none stroke-neon-cyan" strokeWidth="2">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="M22 4L12 13 2 4" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-white font-semibold">Email</p>
-                <p className="text-gray-500 text-sm">jime26rodriguez@gmail.com</p>
-              </div>
-            </motion.a>
-
             {/* Calendly / Cal.com */}
             <motion.a
               href="https://cal.com/jimena-rodriguez-ikdtyd"
