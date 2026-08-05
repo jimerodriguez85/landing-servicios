@@ -7,6 +7,8 @@ import Hero from './components/Hero'
 import Services from './components/Services'
 import Catalogo from './components/Catalogo'
 import Proceso from './components/Proceso'
+import Cotizador from './components/Cotizador'
+import FAQ from './components/FAQ'
 import Portfolio from './components/Portfolio'
 import Stats from './components/Stats'
 import TechStack from './components/TechStack'
@@ -39,6 +41,7 @@ export default function App() {
         <Services />
         <Catalogo />
         <Proceso />
+        <Cotizador />
 
         {/* 3. Prueba: trabajos reales + números + tecnología + voz de clientes */}
         <Portfolio />
@@ -51,6 +54,7 @@ export default function App() {
         <Coverage />
 
         {/* 5. Contacto */}
+        <FAQ />
         <ContactForm />
         <Footer />
 

@@ -9,17 +9,20 @@ export default function ContactForm() {
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
     setStatus('sending')
 
-    // EmailJS integration - replace with your IDs
-    // npm install @emailjs/browser
-    // import emailjs from '@emailjs/browser'
-    // await emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form, 'YOUR_PUBLIC_KEY')
+    // Abre WhatsApp con el mensaje del cliente ya escrito (sin backend).
+    const partes = [
+      `Hola Jime! Soy ${form.name || 'un cliente de la web'}.`,
+      form.email ? `Mi email: ${form.email}` : '',
+      '',
+      form.message,
+    ].filter(Boolean)
+    const url = `https://wa.me/542974734586?text=${encodeURIComponent(partes.join('\n'))}`
+    window.open(url, '_blank', 'noopener,noreferrer')
 
-    // Simulate send for now
-    await new Promise((resolve) => setTimeout(resolve, 1500))
     setStatus('sent')
     setForm({ name: '', email: '', message: '' })
     setTimeout(() => setStatus('idle'), 4000)
