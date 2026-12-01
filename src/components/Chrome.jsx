@@ -27,6 +27,10 @@ export default function Chrome() {
           </span>
           <span className="serif text-xl">El Trébol Rojo</span>
         </button>
+        <div className="flex items-center gap-2">
+        <a href="#/pedido" className="hidden md:inline-flex items-center h-10 px-4 rounded-full text-sm text-ink-2 hover:text-ink transition-colors">
+          Seguí tu pedido
+        </a>
         <a
           href={waLink('Hola Jime! Vengo de tu web y me interesa saber más 🍀')}
           target="_blank"
@@ -35,6 +39,7 @@ export default function Chrome() {
         >
           <WhatsAppIcon className="w-4 h-4" /> Hablemos
         </a>
+        </div>
       </motion.header>
 
       <motion.nav

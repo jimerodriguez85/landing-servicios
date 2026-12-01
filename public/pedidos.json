@@ -1,0 +1,16 @@
+[
+  {
+    "codigo": "TR-DEMO",
+    "pieza": "Litofanía 15 × 20 cm (pedido de ejemplo)",
+    "estado": "imprimiendo",
+    "actualizado": "1/12/2026",
+    "nota": "Este es un pedido de ejemplo para probar el seguimiento. Podés borrarlo."
+  },
+  {
+    "codigo": "TR-FIN1",
+    "pieza": "Llaveros con logo × 20 (pedido de ejemplo)",
+    "estado": "entregado",
+    "actualizado": "28/11/2026",
+    "nota": "Ejemplo de pedido entregado: muestra la invitación a dejar una reseña."
+  }
+]
