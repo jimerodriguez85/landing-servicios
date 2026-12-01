@@ -29,7 +29,7 @@ export default function App() {
       {/* Recorrido de scroll: un tramo por escena (la última es la más corta) */}
       <main className="relative z-0" aria-hidden="true">
         {SCENES.map((name, i) => (
-          <div key={name} data-scene style={{ height: i === SCENES.length - 1 ? '100svh' : '170svh' }} />
+          <div key={name} data-scene style={{ height: i === SCENES.length - 1 ? '100svh' : name === 'Galería' ? '300svh' : '170svh' }} />
         ))}
       </main>
     </MotionConfig>

@@ -286,7 +286,66 @@ function Impresion({ active }) {
   )
 }
 
-/* ---------------- 6 · Proyectos que vuelan ---------------- */
+/* ---------------- 6 · Galería de piezas reales ---------------- */
+// Fotos de piezas impresas por el estudio (recortadas, en /public/piezas).
+// `w` limita el tamaño en pantalla según la resolución de cada foto.
+const PIEZAS_REALES = [
+  { src: 'piezas/abaco.webp', n: 'Ábaco arcoíris', l: 'Para aprender a contar con colores que no se olvidan.', w: 1 },
+  { src: 'piezas/funda.webp', n: 'Funda de celular', l: 'Textura facetada, hecha a la medida de tu modelo.', w: 1 },
+  { src: 'piezas/clasificador.webp', n: 'Clasificador de colores', l: 'Juego didáctico para ordenar, encajar y aprender.', w: 0.62 },
+  { src: 'piezas/pesas.webp', n: 'Encastre de cilindros', l: 'Material didáctico de precisión, pieza por pieza.', w: 0.72 },
+]
+const G0 = 5.05 // posición del primer objeto en la película
+const GSTEP = 0.2 // distancia entre objetos
+
+function Pieza({ p, k }) {
+  const c = G0 + k * GSTEP
+  // `o` = cuánto se alejó este objeto del centro (0 = en el centro, ±1 = un lugar al costado)
+  const o = useTransform(sceneMV, (f) => Math.max(-2, Math.min(2, (f - c) / GSTEP)))
+  const x = useTransform(o, (v) => `${-v * 62}vw`)
+  const z = useTransform(o, (v) => -Math.abs(v) * 260)
+  const rotateY = useTransform(o, (v) => v * -38)
+  const opacity = useTransform(o, (v) => Math.max(0, 1 - Math.abs(v) * 0.85))
+  const capOpacity = useTransform(o, (v) => Math.max(0, 1 - Math.abs(v) * 3))
+  const capY = useTransform(o, (v) => v * -30)
+  return (
+    <>
+      <motion.div className="pieza" style={{ x, z, rotateY, opacity }}>
+        <div className="glow" />
+        <div className="sombra" />
+        <div className="giro">
+          <img src={p.src} alt={p.n} style={{ maxWidth: `${p.w * 100}%`, maxHeight: `${p.w * 100}%` }} loading="lazy" decoding="async" />
+        </div>
+      </motion.div>
+      <motion.div className="cap" style={{ opacity: capOpacity, y: capY }}>
+        <p className="serif">{p.n}</p>
+        <span>{p.l}</span>
+      </motion.div>
+    </>
+  )
+}
+
+function Galeria({ active }) {
+  return (
+    <Scene i={5} className="s-gal" active={active}>
+      <div className="head-gal">
+        <Title i={5} as="p" className="kicker">
+          Galería
+        </Title>
+        <Title i={5} className="h">
+          Piezas reales, <em>impresas por nosotros.</em>
+        </Title>
+      </div>
+      <div className="stagegal">
+        {PIEZAS_REALES.map((p, k) => (
+          <Pieza key={p.src} p={p} k={k} />
+        ))}
+      </div>
+    </Scene>
+  )
+}
+
+/* ---------------- 7 · Proyectos que vuelan ---------------- */
 const PROYECTOS = [
   { n: 'Gestión de Alquileres', l: 'Propiedades, contratos, pagos y avisos por WhatsApp.', t: 'SvelteKit · Prisma · SQLite' },
   { n: 'ClipWise', l: 'Editor de video con IA: corta silencios y genera subtítulos.', t: 'React · Electron · Python' },
@@ -295,7 +354,7 @@ const PROYECTOS = [
 
 function Fly({ p, k }) {
   const last = k === PROYECTOS.length - 1
-  const a = 4.8 + k * 0.28
+  const a = 5.8 + k * 0.28
   const m = a + 0.25
   const b = m + 0.22
   const z = useTransform(sceneMV, last ? [a, m] : [a, m, b], last ? [-900, 0] : [-900, -30, 600], { clamp: true })
@@ -315,9 +374,9 @@ function Fly({ p, k }) {
 
 function Proyectos({ active }) {
   return (
-    <Scene i={5} className="s6" active={active}>
+    <Scene i={6} className="s6" active={active}>
       <div className="head6">
-        <Title i={5}>
+        <Title i={6}>
           Ideas que <em>ya funcionan.</em>
         </Title>
       </div>
@@ -328,10 +387,10 @@ function Proyectos({ active }) {
   )
 }
 
-/* ---------------- 7 · Cierre ---------------- */
+/* ---------------- 8 · Cierre ---------------- */
 function Cierre({ active }) {
   return (
-    <Scene i={6} className="s7" active={active}>
+    <Scene i={7} className="s7" active={active}>
       <div className="ring" />
       <div className="ring" />
       <div className="ring" />
@@ -339,10 +398,10 @@ function Cierre({ active }) {
         <Crystal />
       </div>
       <div className="txt">
-        <Title i={6}>
+        <Title i={7}>
           ¿Tenés una idea? <em>Hagámosla realidad.</em>
         </Title>
-        <Title i={6} as="div" className="actions" delay={0.06}>
+        <Title i={7} as="div" className="actions" delay={0.06}>
           <a className="btn-hi" href={waLink('Hola Jime! Vengo de tu web y tengo una idea 🍀')} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon className="w-[18px] h-[18px]" /> Escribinos por WhatsApp
           </a>
@@ -350,7 +409,7 @@ function Cierre({ active }) {
             <CalendarDays size={18} /> Agendar una reunión
           </a>
         </Title>
-        <Title i={6} as="p" className="fine" delay={0.1}>
+        <Title i={7} as="p" className="fine" delay={0.1}>
           Respondemos en menos de 24 hs · Las Heras, Santa Cruz · Envíos a toda la Patagonia
         </Title>
       </div>
@@ -362,7 +421,7 @@ function Cierre({ active }) {
 export default function Film() {
   const [active, setActive] = useState(0)
   useEffect(() => onSceneChange(setActive), [])
-  const list = [Apertura, Revelacion, Particulas, Software, Impresion, Proyectos, Cierre]
+  const list = [Apertura, Revelacion, Particulas, Software, Impresion, Galeria, Proyectos, Cierre]
   return (
     <div className="film">
       {list.map((S, i) => (
