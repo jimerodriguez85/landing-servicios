@@ -1,57 +1,45 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Sistema de diseño — El Trébol Rojo (minimalista)
-   Un solo color de acento (el rojo del trébol) sobre neutros cálidos.
-   Los tokens cambian con la clase .dark en <html>.
+   El Trébol Rojo — estética "laboratorio tecnológico"
+   Fondo casi negro, rojo de marca como energía, brillos magenta/violeta.
 ------------------------------------------------------------------- */
 
 :root {
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --subtle: #f3f3f1;
-  --ink: #111111;
-  --ink-2: #52525b;
-  --ink-3: #8a8a90;
-  --line: #e7e5e4;
-  --accent: #d9213c;
-  --accent-soft: #fdecee;
-  --on-ink: #ffffff;
-  color-scheme: light;
-}
-
-.dark {
-  --bg: #0c0c0d;
-  --surface: #141416;
-  --subtle: #1b1b1e;
-  --ink: #f5f5f4;
-  --ink-2: #a1a1aa;
-  --ink-3: #71717a;
-  --line: #27272a;
-  --accent: #ff4d63;
-  --accent-soft: #2a1216;
-  --on-ink: #0c0c0d;
+  --bg: #05050a;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --ink: #f4f4f6;
+  --ink-2: #a4a4b4;
+  --ink-3: #6b6b7c;
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #ff3355;
+  --accent-2: #ff2d9b;
+  --accent-3: #7c5cff;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-subtle: var(--subtle);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-on-ink: var(--on-ink);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
 
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  background: var(--bg);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -60,18 +48,14 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  transition: background-color 0.3s, color 0.3s;
+  overflow-x: clip;
 }
 
-::selection {
-  background: var(--accent);
-  color: #fff;
-}
+::selection { background: var(--accent); color: #fff; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -79,28 +63,134 @@ body {
   border-radius: 6px;
 }
 
-/* Títulos de sección: grandes, apretados, sobrios */
 .h-display {
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 
-/* Etiqueta pequeña sobre cada título */
+/* Texto con degradado de energía */
+.text-energy {
+  background: linear-gradient(100deg, #ff3355 0%, #ff2d9b 45%, #7c5cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Etiqueta tipo "terminal" */
 .eyebrow {
   display: inline-flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--ink-3);
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
 }
 .eyebrow::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   flex-shrink: 0;
-  margin-top: 0.5em;
   border-radius: 9999px;
   background: var(--accent);
+  box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  50% { opacity: 0.35; }
+}
+
+/* Panel de vidrio */
+.glass {
+  background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Tarjeta con luz que sigue al cursor (usa --mx / --my) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 51, 85, 0.9), rgba(124, 92, 255, 0.4) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 51, 85, 0.1), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: -1;
+}
+.spotlight:hover::before,
+.spotlight:hover::after { opacity: 1; }
+
+/* Grilla de fondo en perspectiva que avanza */
+.grid-floor {
+  position: absolute;
+  inset: auto -50% -10% -50%;
+  height: 60%;
+  background-image:
+    linear-gradient(rgba(255, 51, 85, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 51, 85, 0.25) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent);
+  animation: grid-move 3.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes grid-move {
+  to { background-position: 0 64px; }
+}
+
+/* Marquesina infinita */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+/* Ping de radar */
+@keyframes ping-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* Ruido sutil sobre toda la página */
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-floor, .marquee-track, .eyebrow::before { animation: none; }
+}
+
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.7); opacity: 0; }
 }

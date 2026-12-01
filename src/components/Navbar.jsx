@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X, Sun, Moon } from 'lucide-react'
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
+import { Menu, X } from 'lucide-react'
 import { TrebolMark } from './ui'
 
 const links = [
@@ -11,23 +11,11 @@ const links = [
   { href: '#faq', label: 'Preguntas' },
 ]
 
-function useTheme() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-    try {
-      localStorage.setItem('theme', dark ? 'dark' : 'light')
-    } catch {
-      /* sin almacenamiento: no pasa nada */
-    }
-  }, [dark])
-  return [dark, () => setDark((d) => !d)]
-}
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [dark, toggleTheme] = useTheme()
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 })
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -37,44 +25,41 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? 'bg-bg/85 backdrop-blur-md border-b border-line' : 'border-b border-transparent'
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto h-16 px-5 sm:px-6 flex items-center justify-between gap-6">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4 pt-3">
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2px] origin-left z-[51] bg-gradient-to-r from-[#ff3355] via-[#ff2d9b] to-[#7c5cff]"
+        style={{ scaleX: progress }}
+      />
+      <nav
+        className={`max-w-6xl mx-auto h-14 pl-4 pr-2 flex items-center justify-between gap-6 rounded-full transition-all duration-500 ${
+          scrolled || open ? 'glass shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)]' : 'border border-transparent'
+        }`}
+      >
         <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight text-ink" onClick={() => setOpen(false)}>
           <TrebolMark className="w-6 h-6" />
           El Trébol Rojo
         </a>
 
-        <ul className="hidden md:flex items-center gap-8 text-sm text-ink-2">
+        <ul className="hidden md:flex items-center gap-1 text-sm text-ink-2">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="hover:text-ink transition-colors">
+              <a href={l.href} className="px-3.5 py-2 rounded-full hover:text-ink hover:bg-white/5 transition-colors">
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={toggleTheme}
-            className="w-10 h-10 grid place-items-center rounded-full text-ink-2 hover:text-ink hover:bg-subtle transition-colors"
-            aria-label={dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-          >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+        <div className="flex items-center gap-1">
           <a
             href="#contacto"
-            className="hidden sm:inline-flex items-center h-10 px-5 rounded-full bg-ink text-on-ink text-sm font-medium hover:bg-accent hover:text-white transition-colors"
+            className="hidden sm:inline-flex items-center h-10 px-5 rounded-full text-sm font-medium text-white bg-gradient-to-r from-[#ff3355] to-[#ff2d9b] shadow-[0_0_24px_-6px_rgba(255,51,85,0.8)] hover:shadow-[0_0_36px_-4px_rgba(255,51,85,1)] transition-shadow"
           >
             Contacto
           </a>
           <button
             onClick={() => setOpen((o) => !o)}
-            className="md:hidden w-10 h-10 grid place-items-center rounded-full text-ink hover:bg-subtle"
+            className="md:hidden w-10 h-10 grid place-items-center rounded-full text-ink hover:bg-white/5"
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={open}
           >
@@ -86,22 +71,18 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.ul
-            className="md:hidden px-5 pb-6 flex flex-col"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
+            className="md:hidden mt-2 mx-auto max-w-6xl glass rounded-3xl p-3 flex flex-col"
+            initial={{ opacity: 0, y: -10, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.97 }}
+            transition={{ duration: 0.2 }}
           >
-            {[...links, { href: '#contacto', label: 'Contacto' }].map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 text-lg text-ink border-b border-line"
-                >
+            {[...links, { href: '#contacto', label: 'Contacto' }].map((l, i) => (
+              <motion.li key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}>
+                <a href={l.href} onClick={() => setOpen(false)} className="block px-4 py-3 text-lg text-ink rounded-2xl hover:bg-white/5">
                   {l.label}
                 </a>
-              </li>
+              </motion.li>
             ))}
           </motion.ul>
         )}

@@ -1,5 +1,5 @@
 import { Globe, Smartphone, Bot, Server } from 'lucide-react'
-import { Reveal, Section, SectionHeader } from './ui'
+import { Reveal, Section, SectionHeader, TiltCard } from './ui'
 
 const services = [
   {
@@ -29,25 +29,36 @@ export default function Services() {
     <Section id="servicios">
       <SectionHeader
         eyebrow="Lo que hacemos"
-        title="Tecnología a la medida de tu negocio."
+        title="Tecnología a la medida de"
+        accent="tu negocio."
         intro="Un estudio integral: si es tecnología, lo hacemos. Desde tu primera página web hasta el sistema que ordena tu empresa."
       />
 
-      <Reveal className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+      <div className="grid sm:grid-cols-2 gap-5" style={{ perspective: 1200 }}>
         {services.map((s, i) => {
           const Icon = s.icon
           return (
-            <div key={s.title} className="group bg-bg p-7 md:p-8">
-              <div className="flex items-center justify-between mb-10">
-                <Icon size={24} strokeWidth={1.5} className="text-ink group-hover:text-accent transition-colors" />
-                <span className="text-xs text-ink-3 tabular-nums">0{i + 1}</span>
-              </div>
-              <h3 className="text-xl font-semibold tracking-tight text-ink mb-3">{s.title}</h3>
-              <p className="text-ink-2 leading-relaxed">{s.description}</p>
-            </div>
+            <Reveal key={s.title} delay={(i % 2) * 0.1}>
+              <TiltCard className="group h-full rounded-3xl glass p-8 md:p-10 overflow-hidden">
+                {/* Número gigante de fondo */}
+                <span className="absolute -right-2 -bottom-10 font-mono text-[9rem] font-bold leading-none text-white/[0.03] select-none">
+                  0{i + 1}
+                </span>
+
+                <div style={{ transform: 'translateZ(50px)' }} className="relative">
+                  <span className="relative grid place-items-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff3355] to-[#7c5cff] text-white shadow-[0_10px_40px_-8px_rgba(255,51,85,0.8)] mb-10">
+                    <Icon size={26} strokeWidth={1.75} />
+                  </span>
+                </div>
+                <div style={{ transform: 'translateZ(30px)' }} className="relative">
+                  <h3 className="text-2xl font-semibold tracking-tight text-ink mb-3">{s.title}</h3>
+                  <p className="text-ink-2 leading-relaxed max-w-sm">{s.description}</p>
+                </div>
+              </TiltCard>
+            </Reveal>
           )
         })}
-      </Reveal>
+      </div>
     </Section>
   )
 }

@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
+import CursorGlow from './components/CursorGlow'
 import Hero from './components/Hero'
 import Services from './components/Services'
 import Catalogo from './components/Catalogo'
@@ -18,10 +19,12 @@ import WhatsAppButton from './components/WhatsAppButton'
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <div className="noise" aria-hidden="true" />
+      <CursorGlow />
       <Navbar />
 
-      <main>
-        {/* 1. Gancho + números */}
+      <main className="relative z-[2]">
+        {/* 1. Gancho: escena 3D + números */}
         <Hero />
 
         {/* 2. Qué hacemos: software y 3D */}

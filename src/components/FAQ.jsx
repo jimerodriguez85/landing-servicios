@@ -32,20 +32,22 @@ const faqs = [
 
 function Item({ faq, id, isOpen, onToggle }) {
   return (
-    <div className="border-b border-line">
+    <div className={`rounded-2xl transition-colors duration-300 ${isOpen ? 'glass border-accent/30' : 'border border-transparent'}`}>
       <h3>
         <button
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-controls={`${id}-panel`}
           id={`${id}-btn`}
-          className="w-full flex items-center justify-between gap-6 text-left py-6 text-lg font-medium tracking-tight text-ink hover:text-accent transition-colors"
+          className="w-full flex items-center justify-between gap-6 text-left px-5 py-5 text-lg font-medium tracking-tight text-ink hover:text-white"
         >
           {faq.q}
           <motion.span
-            className="shrink-0 grid place-items-center w-8 h-8 rounded-full border border-line text-ink"
-            animate={{ rotate: isOpen ? 45 : 0 }}
-            transition={{ duration: 0.2 }}
+            className={`shrink-0 grid place-items-center w-9 h-9 rounded-full border transition-colors ${
+              isOpen ? 'bg-accent border-accent text-white shadow-[0_0_20px_-2px_#ff3355]' : 'border-white/15 text-ink'
+            }`}
+            animate={{ rotate: isOpen ? 135 : 0 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
           >
             <Plus size={16} />
           </motion.span>
@@ -57,13 +59,13 @@ function Item({ faq, id, isOpen, onToggle }) {
             id={`${id}-panel`}
             role="region"
             aria-labelledby={`${id}-btn`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
+            initial={{ height: 0, opacity: 0, filter: 'blur(6px)' }}
+            animate={{ height: 'auto', opacity: 1, filter: 'blur(0px)' }}
+            exit={{ height: 0, opacity: 0, filter: 'blur(6px)' }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <p className="pb-6 pr-12 text-ink-2 leading-relaxed">{faq.a}</p>
+            <p className="px-5 pb-6 pr-16 text-ink-2 leading-relaxed">{faq.a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -77,8 +79,8 @@ export default function FAQ() {
   return (
     <Section id="faq">
       <div className="grid lg:grid-cols-[1fr_1.5fr] gap-8 lg:gap-16">
-        <SectionHeader eyebrow="¿Dudas?" title="Preguntas frecuentes." />
-        <Reveal className="border-t border-line">
+        <SectionHeader eyebrow="¿Dudas?" title="Preguntas" accent="frecuentes." />
+        <Reveal className="flex flex-col gap-2">
           {faqs.map((faq, i) => (
             <Item
               key={faq.q}

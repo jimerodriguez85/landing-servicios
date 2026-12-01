@@ -1,4 +1,5 @@
-import { Reveal, Section, SectionHeader } from './ui'
+import { Star } from 'lucide-react'
+import { Reveal, Section, SectionHeader, TiltCard } from './ui'
 
 const testimonials = [
   {
@@ -26,16 +27,28 @@ const testimonials = [
 export default function Testimonials() {
   return (
     <Section id="testimonios">
-      <SectionHeader eyebrow="Testimonios" title="Lo que dicen nuestros clientes." />
+      <SectionHeader eyebrow="Testimonios" title="Lo que dicen nuestros" accent="clientes." />
 
-      <div className="grid md:grid-cols-2 gap-x-12 gap-y-14">
+      <div className="grid md:grid-cols-2 gap-5" style={{ perspective: 1200 }}>
         {testimonials.map((t, i) => (
-          <Reveal as="figure" key={t.name} delay={(i % 2) * 0.08} className="border-l-2 border-accent pl-6 md:pl-8">
-            <blockquote className="text-xl md:text-2xl leading-snug tracking-tight text-ink">“{t.text}”</blockquote>
-            <figcaption className="mt-6 text-sm">
-              <span className="font-semibold text-ink">{t.name}</span>
-              <span className="text-ink-3"> — {t.role}</span>
-            </figcaption>
+          <Reveal key={t.name} delay={(i % 2) * 0.1} className={i % 2 === 1 ? 'md:translate-y-12' : ''}>
+            <TiltCard as="figure" max={8} className="h-full rounded-3xl glass p-8 md:p-10">
+              <div className="flex gap-1 mb-6 text-accent" aria-label="5 de 5 estrellas">
+                {Array.from({ length: 5 }).map((_, k) => (
+                  <Star key={k} size={16} className="fill-current drop-shadow-[0_0_6px_#ff3355]" />
+                ))}
+              </div>
+              <blockquote className="text-xl md:text-2xl leading-snug tracking-tight text-ink">“{t.text}”</blockquote>
+              <figcaption className="mt-8 flex items-center gap-3">
+                <span className="grid place-items-center w-11 h-11 rounded-full bg-gradient-to-br from-[#ff3355] to-[#7c5cff] font-semibold text-white">
+                  {t.name.charAt(0)}
+                </span>
+                <span className="text-sm">
+                  <span className="block font-semibold text-ink">{t.name}</span>
+                  <span className="block text-ink-3">{t.role}</span>
+                </span>
+              </figcaption>
+            </TiltCard>
           </Reveal>
         ))}
       </div>
