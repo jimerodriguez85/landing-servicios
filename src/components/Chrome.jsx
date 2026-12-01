@@ -32,7 +32,7 @@ export default function Chrome() {
           Seguí tu pedido
         </a>
         <a
-          href={waLink('Hola Jime! Vengo de tu web y me interesa saber más 🍀')}
+          href={waLink('Hola Jime! Vengo de tu web y me interesa saber más')}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-[rgba(216,180,138,0.4)] text-sm text-ink bg-[rgba(11,7,8,0.7)] md:bg-[rgba(11,7,8,0.4)] md:backdrop-blur-md hover:border-hi transition-colors"

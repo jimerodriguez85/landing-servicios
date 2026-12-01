@@ -277,7 +277,7 @@ function Impresion({ active }) {
           </a>
           <a
             className="btn-ghost"
-            href={waLink('Hola Jime! Quiero cotizar una pieza 3D 🍀')}
+            href={waLink('Hola Jime! Quiero cotizar una pieza 3D')}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -475,7 +475,7 @@ function Cierre({ active }) {
           ¿Tenés una idea? <em>Hagámosla realidad.</em>
         </Title>
         <Title i={8} as="div" className="actions" delay={0.06}>
-          <a className="btn-hi" href={waLink('Hola Jime! Vengo de tu web y tengo una idea 🍀')} target="_blank" rel="noopener noreferrer">
+          <a className="btn-hi" href={waLink('Hola Jime! Vengo de tu web y tengo una idea')} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon className="w-[18px] h-[18px]" /> Escribinos por WhatsApp
           </a>
           <a className="btn-ghost" href="https://cal.com/jimena-rodriguez-ikdtyd" target="_blank" rel="noopener noreferrer">

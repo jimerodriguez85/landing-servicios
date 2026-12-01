@@ -54,7 +54,7 @@ function ConArchivo() {
 
   const mensaje = model
     ? [
-        '🍀 Hola Jime! Coticé una pieza en la web:',
+        'Hola Jime! Coticé una pieza en la web:',
         '',
         `• Archivo: ${nombre}`,
         `• Medidas: ${x.toFixed(0)} × ${y.toFixed(0)} × ${z.toFixed(0)} mm`,
@@ -156,7 +156,7 @@ function SinArchivo() {
   const total = aparte ? 0 : Math.max(C.minimo, t.base * tm.factor * cantidad * (1 - d) + (diseno ? S.costoDiseno : 0))
 
   const mensaje = [
-    '🍀 Hola Jime! Quiero cotizar un trabajo 3D:',
+    'Hola Jime! Quiero cotizar un trabajo 3D:',
     '',
     `• Tipo: ${t.nombre}`,
     `• Tamaño: ${tm.nombre}`,
