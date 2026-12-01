@@ -1,7 +1,7 @@
-import { motion, AnimatePresence, useInView } from 'framer-motion'
-import { useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useState } from 'react'
 import { Plus } from 'lucide-react'
-import { RevealText } from './AnimatedText'
+import { Reveal, Section, SectionHeader } from './ui'
 
 const faqs = [
   {
@@ -30,33 +30,40 @@ const faqs = [
   },
 ]
 
-function Item({ faq, isOpen, onToggle }) {
+function Item({ faq, id, isOpen, onToggle }) {
   return (
-    <div className="border border-dark-border rounded-2xl bg-dark-card overflow-hidden">
-      <button
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        className="w-full flex items-center justify-between gap-4 text-left p-5 min-h-11"
-      >
-        <span className="text-white font-medium">{faq.q}</span>
-        <motion.span
-          className="shrink-0 text-neon-cyan"
-          animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={{ duration: 0.2 }}
+    <div className="border-b border-line">
+      <h3>
+        <button
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={`${id}-panel`}
+          id={`${id}-btn`}
+          className="w-full flex items-center justify-between gap-6 text-left py-6 text-lg font-medium tracking-tight text-ink hover:text-accent transition-colors"
         >
-          <Plus size={20} />
-        </motion.span>
-      </button>
+          {faq.q}
+          <motion.span
+            className="shrink-0 grid place-items-center w-8 h-8 rounded-full border border-line text-ink"
+            animate={{ rotate: isOpen ? 45 : 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Plus size={16} />
+          </motion.span>
+        </button>
+      </h3>
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
+            id={`${id}-panel`}
+            role="region"
+            aria-labelledby={`${id}-btn`}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
             className="overflow-hidden"
           >
-            <p className="px-5 pb-5 text-gray-400 leading-relaxed">{faq.a}</p>
+            <p className="pb-6 pr-12 text-ink-2 leading-relaxed">{faq.a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -65,47 +72,24 @@ function Item({ faq, isOpen, onToggle }) {
 }
 
 export default function FAQ() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-60px' })
   const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <section id="faq" ref={ref} className="relative py-24 px-6 overflow-hidden">
-      <motion.div
-        className="absolute top-1/4 right-0 w-80 h-80 rounded-full blur-[130px]"
-        style={{ background: 'color-mix(in srgb, var(--color-neon-purple) 6%, transparent)' }}
-        animate={{ y: [0, 20, 0] }}
-        transition={{ duration: 10, repeat: Infinity }}
-      />
-
-      <div className="relative max-w-3xl mx-auto">
-        <div className="text-center mb-14">
-          <RevealText className="text-neon-cyan text-sm tracking-[0.3em] uppercase mb-4">
-            ¿Dudas?
-          </RevealText>
-          <RevealText delay={0.2}>
-            <h2 className="text-4xl md:text-5xl font-bold text-white">
-              Preguntas <span className="text-neon-cyan">frecuentes</span>
-            </h2>
-          </RevealText>
-        </div>
-
-        <motion.div
-          className="flex flex-col gap-3"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
+    <Section id="faq">
+      <div className="grid lg:grid-cols-[1fr_1.5fr] gap-8 lg:gap-16">
+        <SectionHeader eyebrow="¿Dudas?" title="Preguntas frecuentes." />
+        <Reveal className="border-t border-line">
           {faqs.map((faq, i) => (
             <Item
               key={faq.q}
+              id={`faq-${i}`}
               faq={faq}
               isOpen={openIndex === i}
               onToggle={() => setOpenIndex(openIndex === i ? -1 : i)}
             />
           ))}
-        </motion.div>
+        </Reveal>
       </div>
-    </section>
+    </Section>
   )
 }

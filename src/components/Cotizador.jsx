@@ -1,9 +1,6 @@
-import { motion, useInView } from 'framer-motion'
-import { useRef, useState } from 'react'
-import { Calculator, MessageCircle } from 'lucide-react'
-import { RevealText } from './AnimatedText'
-
-const WHATSAPP = '542974734586'
+import { useState } from 'react'
+import { Reveal, Section, SectionHeader, WhatsAppIcon } from './ui'
+import { btnPrimary, waLink } from './lib'
 
 const tipos = [
   'Figura / coleccionable',
@@ -15,35 +12,38 @@ const tipos = [
 ]
 const tamanos = ['Chico', 'Mediano', 'Grande']
 
-function Pills({ opciones, valor, onChange }) {
+function Pills({ label, opciones, valor, onChange }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {opciones.map((o) => {
-        const activo = valor === o
-        return (
-          <button
-            key={o}
-            type="button"
-            onClick={() => onChange(o)}
-            aria-pressed={activo}
-            className="min-h-11 px-4 rounded-full text-sm font-medium border transition-colors"
-            style={
-              activo
-                ? { background: 'var(--color-neon-cyan)', borderColor: 'var(--color-neon-cyan)', color: '#04222a' }
-                : { borderColor: 'var(--color-dark-border)', color: '#9ca3af' }
-            }
-          >
-            {o}
-          </button>
-        )
-      })}
-    </div>
+    <fieldset>
+      <legend className="text-sm font-medium text-ink mb-3">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {opciones.map((o) => {
+          const activo = valor === o
+          return (
+            <button
+              key={o}
+              type="button"
+              onClick={() => onChange(o)}
+              aria-pressed={activo}
+              className={`min-h-11 px-4 rounded-full text-sm border transition-colors ${
+                activo
+                  ? 'bg-ink border-ink text-on-ink'
+                  : 'border-line text-ink-2 hover:border-ink hover:text-ink'
+              }`}
+            >
+              {o}
+            </button>
+          )
+        })}
+      </div>
+    </fieldset>
   )
 }
 
+const field =
+  'w-full rounded-xl bg-bg border border-line px-4 text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none transition-colors'
+
 export default function Cotizador() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-70px' })
   const [tipo, setTipo] = useState(tipos[0])
   const [tamano, setTamano] = useState(tamanos[1])
   const [cantidad, setCantidad] = useState(1)
@@ -60,68 +60,42 @@ export default function Cotizador() {
       '',
       '¿Me pasás el presupuesto? ¡Gracias!',
     ].filter(Boolean)
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join('\n'))}`
-    window.open(url, '_blank', 'noopener,noreferrer')
+    window.open(waLink(lineas.join('\n')), '_blank', 'noopener,noreferrer')
   }
 
   return (
-    <section id="cotizador" ref={ref} className="relative py-24 px-6 overflow-hidden">
-      <motion.div
-        className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full blur-[150px]"
-        style={{ background: 'color-mix(in srgb, var(--color-neon-cyan) 7%, transparent)' }}
-        animate={{ x: [0, 25, 0] }}
-        transition={{ duration: 11, repeat: Infinity }}
-      />
+    <Section id="cotizador">
+      <div className="grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16">
+        <SectionHeader
+          eyebrow="Cotizá tu pieza"
+          title="Armá tu pedido."
+          intro="Elegí las opciones y te llega todo a nuestro WhatsApp para pasarte el presupuesto sin cargo."
+        />
 
-      <div className="relative max-w-3xl mx-auto">
-        <div className="text-center mb-12">
-          <RevealText className="inline-flex items-center gap-2 text-neon-cyan text-sm tracking-[0.3em] uppercase mb-4">
-            <Calculator size={16} /> Cotizá tu pieza
-          </RevealText>
-          <RevealText delay={0.2}>
-            <h2 className="text-4xl md:text-5xl font-bold text-white">
-              Armá tu <span className="text-neon-cyan">pedido</span>
-            </h2>
-          </RevealText>
-          <RevealText delay={0.3}>
-            <p className="mt-4 text-gray-400">
-              Elegí las opciones y te llega todo a nuestro WhatsApp para pasarte el presupuesto sin cargo.
-            </p>
-          </RevealText>
-        </div>
+        <Reveal className="rounded-3xl border border-line bg-surface p-6 sm:p-8 flex flex-col gap-8">
+          <Pills label="¿Qué querés?" opciones={tipos} valor={tipo} onChange={setTipo} />
 
-        <motion.div
-          className="bg-dark-card border border-dark-border rounded-3xl p-6 sm:p-8 flex flex-col gap-7"
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="flex flex-col gap-3">
-            <span className="text-sm font-medium text-white">¿Qué querés?</span>
-            <Pills opciones={tipos} valor={tipo} onChange={setTipo} />
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div className="flex flex-col gap-3">
-              <span className="text-sm font-medium text-white">Tamaño aproximado</span>
-              <Pills opciones={tamanos} valor={tamano} onChange={setTamano} />
-            </div>
-            <div className="flex flex-col gap-3">
-              <label htmlFor="cant" className="text-sm font-medium text-white">Cantidad</label>
+          <div className="grid sm:grid-cols-[1fr_auto] gap-8">
+            <Pills label="Tamaño aproximado" opciones={tamanos} valor={tamano} onChange={setTamano} />
+            <div className="flex flex-col">
+              <label htmlFor="cant" className="text-sm font-medium text-ink mb-3">
+                Cantidad
+              </label>
               <input
                 id="cant"
                 type="number"
                 min="1"
+                inputMode="numeric"
                 value={cantidad}
                 onChange={(e) => setCantidad(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-28 min-h-11 rounded-xl bg-dark-bg border border-dark-border px-4 text-white tabular-nums focus:border-neon-cyan focus:outline-none"
+                className={`${field} w-28 min-h-11 tabular-nums`}
               />
             </div>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <label htmlFor="det" className="text-sm font-medium text-white">
-              Contanos tu idea <span className="text-gray-600 font-normal">(opcional)</span>
+          <div className="flex flex-col">
+            <label htmlFor="det" className="text-sm font-medium text-ink mb-3">
+              Contanos tu idea <span className="text-ink-3 font-normal">(opcional)</span>
             </label>
             <textarea
               id="det"
@@ -129,22 +103,16 @@ export default function Cotizador() {
               value={detalle}
               onChange={(e) => setDetalle(e.target.value)}
               placeholder="Ej: un llavero con el escudo de mi club, en rojo y negro…"
-              className="w-full rounded-xl bg-dark-bg border border-dark-border px-4 py-3 text-white text-sm placeholder-gray-600 focus:border-neon-cyan focus:outline-none resize-none"
+              className={`${field} py-3 text-[15px] resize-none`}
             />
           </div>
 
-          <motion.button
-            type="button"
-            onClick={pedir}
-            className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-full bg-green-500 text-white font-semibold shadow-lg shadow-green-500/30 hover:bg-green-600 transition-colors"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <MessageCircle size={20} />
+          <button type="button" onClick={pedir} className={`${btnPrimary} w-full sm:w-auto sm:self-start`}>
+            <WhatsAppIcon className="w-[18px] h-[18px]" />
             Pedir presupuesto por WhatsApp
-          </motion.button>
-        </motion.div>
+          </button>
+        </Reveal>
       </div>
-    </section>
+    </Section>
   )
 }

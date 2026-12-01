@@ -1,21 +1,20 @@
 import { motion } from 'framer-motion'
-import { MessageCircle } from 'lucide-react'
+import { WhatsAppIcon } from './ui'
+import { waLink } from './lib'
 
 export default function WhatsAppButton() {
   return (
     <motion.a
-      href="https://wa.me/542974734586?text=Hola%20Jime!%20Vengo%20de%20tu%20web%20y%20me%20interesa%20saber%20más%20sobre%20sus%20servicios%20🚀"
+      href={waLink('Hola Jime! Vengo de tu web y me interesa saber más sobre sus servicios 🚀')}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 bg-green-500 text-white font-semibold rounded-full shadow-lg shadow-green-500/30 hover:bg-green-600 transition-colors"
-      initial={{ opacity: 0, scale: 0, y: 50 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ delay: 2, type: 'spring', stiffness: 200 }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.95 }}
+      aria-label="Escribinos por WhatsApp"
+      className="fixed bottom-5 right-5 z-40 grid place-items-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg shadow-black/15 hover:scale-105 transition-transform"
+      initial={{ opacity: 0, scale: 0.6 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: 1, type: 'spring', stiffness: 220, damping: 18 }}
     >
-      <MessageCircle size={22} />
-      <span className="hidden sm:inline">Chateá con nosotros</span>
+      <WhatsAppIcon className="w-7 h-7" />
     </motion.a>
   )
 }

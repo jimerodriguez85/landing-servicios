@@ -1,66 +1,51 @@
-import { useState } from 'react'
-import SplashScreen from './components/SplashScreen'
-import Particles from './components/Particles'
-import NeonCursor from './components/NeonCursor'
-import ThemeToggle from './components/ThemeToggle'
+import { MotionConfig } from 'framer-motion'
+import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Services from './components/Services'
 import Catalogo from './components/Catalogo'
 import Proceso from './components/Proceso'
 import Cotizador from './components/Cotizador'
-import FAQ from './components/FAQ'
 import Portfolio from './components/Portfolio'
-import Stats from './components/Stats'
 import TechStack from './components/TechStack'
 import Testimonials from './components/Testimonials'
 import AboutMe from './components/AboutMe'
 import Coverage from './components/Coverage'
+import FAQ from './components/FAQ'
 import ContactForm from './components/ContactForm'
-import WhatsAppButton from './components/WhatsAppButton'
-import Chatbot from './components/Chatbot'
-import EasterEgg from './components/EasterEgg'
 import Footer from './components/Footer'
+import WhatsAppButton from './components/WhatsAppButton'
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false)
-
   return (
-    <>
-      <SplashScreen onComplete={() => setLoaded(true)} />
+    <MotionConfig reducedMotion="user">
+      <Navbar />
 
-      <div className={`relative ${loaded ? '' : 'invisible'}`}>
-        <Particles />
-        <NeonCursor />
-        <ThemeToggle />
-        <EasterEgg />
-
-        {/* 1. Gancho */}
+      <main>
+        {/* 1. Gancho + números */}
         <Hero />
 
-        {/* 2. Qué hacemos */}
+        {/* 2. Qué hacemos: software y 3D */}
         <Services />
         <Catalogo />
         <Proceso />
         <Cotizador />
 
-        {/* 3. Prueba: trabajos reales + números + tecnología + voz de clientes */}
-        <Portfolio />
-        <Stats />
+        {/* 3. Prueba */}
         <TechStack />
+        <Portfolio />
         <Testimonials />
 
         {/* 4. Quiénes somos y dónde llegamos */}
         <AboutMe />
         <Coverage />
 
-        {/* 5. Contacto */}
+        {/* 5. Dudas y contacto */}
         <FAQ />
         <ContactForm />
-        <Footer />
+      </main>
 
-        <WhatsAppButton />
-        <Chatbot />
-      </div>
-    </>
+      <Footer />
+      <WhatsAppButton />
+    </MotionConfig>
   )
 }
