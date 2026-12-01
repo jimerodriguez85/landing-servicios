@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useTransform } from 'framer-motion'
-import { CalendarDays } from 'lucide-react'
+import { CalendarDays, Calculator, ImagePlus } from 'lucide-react'
 import Crystal from './Crystal'
 import { WhatsAppIcon } from './ui'
 import { SCENES, waLink } from './lib'
@@ -271,14 +271,17 @@ function Impresion({ active }) {
             <span key={p}>{p}</span>
           ))}
         </Title>
-        <Title i={4} as="div" className="mt-8" delay={0.14}>
+        <Title i={4} as="div" className="mt-8 flex flex-wrap gap-3" delay={0.14}>
+          <a className="btn-hi" href="#/cotizar">
+            <Calculator size={18} /> Cotizá al instante
+          </a>
           <a
-            className="btn-hi"
-            href={waLink('Hola Jime! Quiero cotizar una pieza 3D 🍀')}
+            className="btn-ghost"
+            href={waLink('Hola Jime! Quiero cotizar una pieza 3D')}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <WhatsAppIcon className="w-[18px] h-[18px]" /> Pedir presupuesto
+            <WhatsAppIcon className="w-[18px] h-[18px]" /> Consultar
           </a>
         </Title>
       </div>
@@ -368,13 +371,8 @@ function Litofanias({ active }) {
           para tener siempre cerca.
         </Title>
         <Title i={6} as="div" className="mt-8" delay={0.12}>
-          <a
-            className="btn-hi"
-            href={waLink('Hola Jime! Quiero una litofanía con una foto mía 🕯️')}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <WhatsAppIcon className="w-[18px] h-[18px]" /> Quiero la mía
+          <a className="btn-hi" href="#/litofania">
+            <ImagePlus size={18} /> Probá con tu foto
           </a>
         </Title>
       </div>
@@ -477,7 +475,7 @@ function Cierre({ active }) {
           ¿Tenés una idea? <em>Hagámosla realidad.</em>
         </Title>
         <Title i={8} as="div" className="actions" delay={0.06}>
-          <a className="btn-hi" href={waLink('Hola Jime! Vengo de tu web y tengo una idea 🍀')} target="_blank" rel="noopener noreferrer">
+          <a className="btn-hi" href={waLink('Hola Jime! Vengo de tu web y tengo una idea')} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon className="w-[18px] h-[18px]" /> Escribinos por WhatsApp
           </a>
           <a className="btn-ghost" href="https://cal.com/jimena-rodriguez-ikdtyd" target="_blank" rel="noopener noreferrer">
@@ -486,6 +484,11 @@ function Cierre({ active }) {
         </Title>
         <Title i={8} as="p" className="fine" delay={0.1}>
           Respondemos en menos de 24 hs · Las Heras, Santa Cruz · Envíos a toda la Patagonia
+        </Title>
+        <Title i={8} as="nav" className="tools-links" delay={0.12}>
+          <a href="#/cotizar">Cotizador 3D</a>
+          <a href="#/litofania">Simulador de litofanías</a>
+          <a href="#/pedido">Seguí tu pedido</a>
         </Title>
       </div>
     </Scene>
