@@ -1,66 +1,37 @@
-import { useState } from 'react'
-import SplashScreen from './components/SplashScreen'
-import Particles from './components/Particles'
-import NeonCursor from './components/NeonCursor'
-import ThemeToggle from './components/ThemeToggle'
-import Hero from './components/Hero'
-import Services from './components/Services'
-import Catalogo from './components/Catalogo'
-import Proceso from './components/Proceso'
-import Cotizador from './components/Cotizador'
-import FAQ from './components/FAQ'
-import Portfolio from './components/Portfolio'
-import Stats from './components/Stats'
-import TechStack from './components/TechStack'
-import Testimonials from './components/Testimonials'
-import AboutMe from './components/AboutMe'
-import Coverage from './components/Coverage'
-import ContactForm from './components/ContactForm'
-import WhatsAppButton from './components/WhatsAppButton'
-import Chatbot from './components/Chatbot'
-import EasterEgg from './components/EasterEgg'
-import Footer from './components/Footer'
+import { useEffect } from 'react'
+import { motion, MotionConfig } from 'framer-motion'
+import Chrome from './components/Chrome'
+import Film from './components/Film'
+import { SCENES } from './components/lib'
+import { startSceneScroll } from './components/sceneScroll'
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false)
+  useEffect(() => startSceneScroll(), [])
 
   return (
-    <>
-      <SplashScreen onComplete={() => setLoaded(true)} />
+    <MotionConfig reducedMotion="user">
+      {/* El escenario queda fijo; las escenas cambian con el scroll */}
+      <Film />
 
-      <div className={`relative ${loaded ? '' : 'invisible'}`}>
-        <Particles />
-        <NeonCursor />
-        <ThemeToggle />
-        <EasterEgg />
+      {/* Apertura: fundido desde negro */}
+      <motion.div
+        className="fixed inset-0 z-[70] bg-black pointer-events-none"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 0 }}
+        transition={{ delay: 0.3, duration: 1.6, ease: 'easeInOut' }}
+      />
 
-        {/* 1. Gancho */}
-        <Hero />
+      <div className="letterbox t" aria-hidden="true" />
+      <div className="letterbox b" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
+      <Chrome />
 
-        {/* 2. Qué hacemos */}
-        <Services />
-        <Catalogo />
-        <Proceso />
-        <Cotizador />
-
-        {/* 3. Prueba: trabajos reales + números + tecnología + voz de clientes */}
-        <Portfolio />
-        <Stats />
-        <TechStack />
-        <Testimonials />
-
-        {/* 4. Quiénes somos y dónde llegamos */}
-        <AboutMe />
-        <Coverage />
-
-        {/* 5. Contacto */}
-        <FAQ />
-        <ContactForm />
-        <Footer />
-
-        <WhatsAppButton />
-        <Chatbot />
-      </div>
-    </>
+      {/* Recorrido de scroll: un tramo por escena (la última es la más corta) */}
+      <main className="relative z-0" aria-hidden="true">
+        {SCENES.map((name, i) => (
+          <div key={name} data-scene style={{ height: i === SCENES.length - 1 ? '100svh' : '170svh' }} />
+        ))}
+      </main>
+    </MotionConfig>
   )
 }
