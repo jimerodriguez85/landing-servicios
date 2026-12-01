@@ -3,7 +3,11 @@
 // entre la segunda y la tercera, etc. Como depende solo del scroll, al volver hacia
 // arriba todo se "rebobina" (efecto bumerán).
 
+import { motionValue } from 'framer-motion'
+
 export const sceneState = { scene: 0, count: 1 }
+// Mismo valor como MotionValue, para animar la interfaz sin re-renderizar
+export const sceneMV = motionValue(0)
 
 const listeners = new Set()
 let tops = []
@@ -26,7 +30,9 @@ function update() {
   }
   if (tops.length && y >= tops[tops.length - 1]) f = tops.length - 1
   sceneState.scene = f
-  const idx = Math.min(Math.round(f), tops.length - 1)
+  sceneMV.set(f)
+  // La escena activa cambia cuando empieza el fundido hacia la siguiente (80 %)
+  const idx = Math.min(Math.floor(f + 0.2), tops.length - 1)
   if (idx !== lastIndex) {
     lastIndex = idx
     listeners.forEach((fn) => fn(idx))
