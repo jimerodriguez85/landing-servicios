@@ -33,6 +33,7 @@
 
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
 }
 
 html {
@@ -193,4 +194,36 @@ body {
 @keyframes ping-soft {
   0% { transform: scale(1); opacity: 0.6; }
   100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Acento serif en itálica: el toque "cine" */
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Etiqueta de capítulo: 01 — Nombre */
+.chapter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Degradado para que el texto se lea sobre la escena 3D */
+.scrim-left {
+  background: linear-gradient(90deg, rgba(4,4,7,0.85), rgba(4,4,7,0.4) 45%, transparent 70%);
+}
+.scrim-bottom {
+  background: linear-gradient(0deg, rgba(4,4,7,0.92), rgba(4,4,7,0.5) 40%, transparent 75%);
+}
+
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.1% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
 }
