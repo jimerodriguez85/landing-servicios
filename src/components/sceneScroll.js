@@ -63,7 +63,7 @@ export function onSceneChange(fn) {
 
 // Punto de cada escena en el que ya terminó de armarse (fracción de su tramo):
 // así las partículas, la impresión 3D, los proyectos y los textos se ven completos.
-const STOPS = [0, 0.45, 0.45, 0.45, 0.6, 0.05, 0.72, 0]
+const STOPS = [0, 0.45, 0.45, 0.45, 0.6, 0.05, 0.6, 0.72, 0]
 
 export function goToScene(i) {
   const els = document.querySelectorAll('[data-scene]')
