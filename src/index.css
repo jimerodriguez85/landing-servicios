@@ -170,19 +170,38 @@ body {
 .float { animation: float 5s ease-in-out infinite alternate; }
 @keyframes float { from { translate: 0 0; } to { translate: 0 -3%; } }
 
+/* Las escenas inactivas pausan sus animaciones de ambiente */
+.sc[inert] *, .sc[inert] *::after { animation-play-state: paused !important; }
+
+/* Botón "Siguiente" (solo celular) */
+.next-btn {
+  position: fixed; left: 50%; bottom: calc(5svh + 14px); transform: translateX(-50%); z-index: 50;
+  display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid rgba(216, 180, 138, 0.4); background: rgba(11, 7, 8, 0.75); color: var(--ink);
+  font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+}
+
+/* Dispositivos táctiles: menos efectos caros para que el scroll sea fluido */
+@media (hover: none), (max-width: 767px) {
+  .crystal { filter: none; }
+  .grain { display: none; }
+  .btn-ghost { backdrop-filter: none; background: rgba(11, 7, 8, 0.75); }
+  .next-btn { display: inline-flex; }
+}
+
 /* ---------------- Celular ---------------- */
 @media (max-width: 767px) {
-  .txt { left: 7vw; right: 7vw; top: auto; bottom: 13svh; transform: none; max-width: none; }
+  .txt { left: 7vw; right: 7vw; top: auto; bottom: calc(5svh + 76px); transform: none; max-width: none; }
   .h { font-size: clamp(40px, 12.5vw, 64px); }
   .sub { margin-top: 18px; }
   .s1 .vis { width: 46vw; top: 18svh; }
   .s1 .word { top: 58svh; }
-  .s1 .hint { bottom: 15svh; }
+  .s1 .hint { display: none; }
   .s2 .spot { left: 50%; width: 70vw; margin-left: -35vw; height: 52svh; }
   .s2 .vis, .s2 .refl { left: 50%; width: 46vw; margin-left: -23vw; top: 13svh; }
   .s2 .refl { top: 46svh; }
   .s2 .floor { top: 46svh; }
-  .s3 .txt { bottom: 14svh; left: 7vw; right: 7vw; }
+  .s3 .txt { bottom: calc(5svh + 76px); left: 7vw; right: 7vw; }
   .s4 .wall { right: -20vw; left: 12vw; width: auto; top: calc(5svh + 84px); height: 34svh; }
   .s5 .vis { left: 50%; width: 46vw; margin-left: -23vw; top: 12svh; }
   .s6 .fly { width: 84vw; margin-left: -42vw; margin-top: -26vw; top: 46%; }

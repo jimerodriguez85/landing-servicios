@@ -24,10 +24,12 @@ function Scene({ i, className, children, active }) {
   const inS = i === 0 ? [0, 0.8, 1] : i === LAST ? [i - 0.2, i] : [i - 0.2, i, i + 0.8, i + 1]
   const opacity = useTransform(sceneMV, inS, i === 0 ? [1, 1, 0] : i === LAST ? [0, 1] : [0, 1, 1, 0])
   const scale = useTransform(sceneMV, inS, i === 0 ? [1, 1, 0.94] : i === LAST ? [1.06, 1] : [1.06, 1, 1, 0.94])
+  // Las escenas lejanas se apagan del todo: no se dibujan ni consumen memoria (clave en celulares)
+  const display = useTransform(sceneMV, (f) => (f > i - 0.25 && (i === LAST || f < i + 1.02) ? 'block' : 'none'))
   return (
     <motion.section
       className={`sc ${className}`}
-      style={{ opacity, scale }}
+      style={{ opacity, scale, display }}
       inert={!active}
       aria-hidden={!active}
       aria-label={SCENES[i]}
@@ -119,6 +121,7 @@ function Particulas({ active }) {
     const build = () => {
       W = cv.clientWidth
       H = cv.clientHeight
+      if (!W || !H) return // escena apagada: se arma cuando vuelva a verse
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       cv.width = W * dpr
       cv.height = H * dpr
@@ -148,9 +151,13 @@ function Particulas({ active }) {
           if (d[(y * W + x) * 4 + 3] > 128) parts.push({ tx: x, ty: y, x: r() * W, y: r() * H, sz: 1.4 + r() * 1.4, ph: r() * 6.28, gold: r() < 0.7 })
     }
 
+    let wasNear = true
     const draw = (now) => {
       const f = sceneMV.get()
-      if (Math.abs(f - 2) < 1.2) {
+      const near = Math.abs(f - 2) < 1.1
+      if (near && !wasNear && cv.clientWidth !== W) build()
+      wasNear = near
+      if (near) {
         // Se juntan mientras la escena entra y se mantienen armadas; al subir, se dispersan
         const p = clamp01((f - 1.6) / 0.75)
         const e = 1 - Math.pow(1 - p, 3)

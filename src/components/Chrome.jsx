@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { motion, useTransform } from 'framer-motion'
 import Crystal from './Crystal'
 import { WhatsAppIcon } from './ui'
@@ -30,7 +31,7 @@ export default function Chrome() {
           href={waLink('Hola Jime! Vengo de tu web y me interesa saber más 🍀')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-[rgba(216,180,138,0.4)] text-sm text-ink bg-[rgba(11,7,8,0.4)] backdrop-blur-md hover:border-hi transition-colors"
+          className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-[rgba(216,180,138,0.4)] text-sm text-ink bg-[rgba(11,7,8,0.7)] md:bg-[rgba(11,7,8,0.4)] md:backdrop-blur-md hover:border-hi transition-colors"
         >
           <WhatsAppIcon className="w-4 h-4" /> Hablemos
         </a>
@@ -56,6 +57,13 @@ export default function Chrome() {
           </button>
         ))}
       </motion.nav>
+
+      {/* Celular: avanzar a la siguiente escena con un toque */}
+      {active < SCENES.length - 1 && (
+        <button type="button" className="next-btn" onClick={() => goToScene(active + 1)} aria-label={`Siguiente escena: ${SCENES[active + 1]}`}>
+          Siguiente <ChevronDown size={16} />
+        </button>
+      )}
 
       <motion.div
         className="hidden md:flex fixed left-8 bottom-[calc(5svh+18px)] z-50 items-center gap-3 kicker !text-[11px]"
