@@ -7,9 +7,12 @@ function recortar(img, W, H, zoom, ox, oy) {
   cv.width = W
   cv.height = H
   const ctx = cv.getContext('2d')
-  const scale = Math.max(W / img.naturalWidth, H / img.naturalHeight) * zoom
-  const dw = img.naturalWidth * scale
-  const dh = img.naturalHeight * scale
+  // Sirve para <img> (naturalWidth) y para ImageBitmap (width)
+  const iw = img.naturalWidth || img.width
+  const ih = img.naturalHeight || img.height
+  const scale = Math.max(W / iw, H / ih) * zoom
+  const dw = iw * scale
+  const dh = ih * scale
   const x = (W - dw) / 2 + ((dw - W) / 2) * ox
   const y = (H - dh) / 2 + ((dh - H) / 2) * oy
   ctx.drawImage(img, x, y, dw, dh)
@@ -91,4 +94,48 @@ export function cargarImagen(src) {
     img.onerror = rej
     img.src = src
   })
+}
+
+// ---------- Lectura de la foto del cliente ----------
+// Acepta cualquier foto del teléfono, aunque el navegador no informe su tipo,
+// y convierte las HEIC (iPhone, algunos Samsung) a JPG cuando el navegador no las abre.
+
+export const esHeic = (file) => /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name)
+
+function comoDataURL(blob) {
+  return new Promise((res, rej) => {
+    const r = new FileReader()
+    r.onload = () => res(r.result)
+    r.onerror = () => rej(r.error)
+    r.readAsDataURL(blob)
+  })
+}
+
+async function decodificar(blob) {
+  // 1) Lo más rápido: el navegador decodifica directo (respeta la rotación de la foto)
+  if (typeof createImageBitmap === 'function') {
+    try {
+      return await createImageBitmap(blob, { imageOrientation: 'from-image' })
+    } catch {
+      try {
+        return await createImageBitmap(blob)
+      } catch {
+        /* probamos el método siguiente */
+      }
+    }
+  }
+  // 2) Lo más compatible: como data URL dentro de una imagen
+  return cargarImagen(await comoDataURL(blob))
+}
+
+export async function leerFoto(file) {
+  try {
+    return await decodificar(file)
+  } catch (err) {
+    if (!esHeic(file)) throw err
+    // El navegador no abre HEIC: lo convertimos a JPG (el conversor se descarga solo en este caso)
+    const { default: heic2any } = await import('heic2any')
+    const out = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.9 })
+    return decodificar(Array.isArray(out) ? out[0] : out)
+  }
 }

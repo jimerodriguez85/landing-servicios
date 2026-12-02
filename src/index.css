@@ -344,5 +344,9 @@ body {
   .drop { min-height: 240px; }
   .viewer { height: 52svh; }
   .lito-stage { min-height: 0; padding: 20px; }
+  /* En el celular, el botón de subir foto va arriba de la vista previa */
+  .lito-col { display: flex; flex-direction: column; }
+  .lito-col .lito-controls { order: -1; margin: 0 0 14px; }
+  .lito-col .lito-controls label { flex: 1 1 100%; }
   .s7 .tools-links { font-size: 13px; }
 }

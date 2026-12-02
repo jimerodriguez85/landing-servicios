@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion'
-import { ImagePlus, Lightbulb, LightbulbOff, ShieldCheck } from 'lucide-react'
+import { AlertTriangle, ImagePlus, Lightbulb, LightbulbOff, Loader2, ShieldCheck } from 'lucide-react'
 import ToolShell, { Pills } from './ToolShell'
-import { cargarImagen, litofania } from './lito'
+import { cargarImagen, esHeic, leerFoto, litofania } from './lito'
 import { LITOFANIAS as L, pesos } from '../config/negocio'
 import { waLink } from '../components/lib'
 import { WhatsAppIcon } from '../components/ui'
@@ -70,14 +70,28 @@ export default function Litofania() {
     return () => clearTimeout(id)
   }, [img, ratio, zoom, ox, oy, esVela])
 
-  const subir = async (file) => {
-    if (!file || !file.type.startsWith('image/')) return
-    const url = URL.createObjectURL(file)
-    setImg(await cargarImagen(url))
-    setPropia(true)
-    setZoom(1)
-    setOx(0)
-    setOy(0)
+  const [estado, setEstado] = useState('') // '' | 'cargando' | mensaje de error
+
+  const subir = async (e) => {
+    const file = e.target.files && e.target.files[0]
+    e.target.value = '' // permite volver a elegir la misma foto
+    if (!file) return
+    setEstado('cargando')
+    try {
+      const foto = await leerFoto(file)
+      setImg(foto)
+      setPropia(true)
+      setZoom(1)
+      setOx(0)
+      setOy(0)
+      setEstado('')
+    } catch {
+      setEstado(
+        esHeic(file)
+          ? 'No pudimos abrir esta foto (formato HEIC). Probá sacándole una captura de pantalla y subí la captura, o mandanos la foto por WhatsApp.'
+          : 'No pudimos abrir esta foto. Probá con otra (JPG o PNG) o mandanosla por WhatsApp y te mostramos cómo queda.',
+      )
+    }
   }
 
   const prender = (v) => {
@@ -122,7 +136,7 @@ export default function Litofania() {
       intro="Subí una foto y mirá cómo queda tu litofanía, apagada y encendida. Elegí formato, encuadrala y pedila por WhatsApp."
     >
       <div className="tool-grid">
-        <div>
+        <div className="lito-col">
           <div className="lito-stage">
             {vista &&
               (esVela ? (
@@ -147,11 +161,17 @@ export default function Litofania() {
               {encendida ? <Lightbulb size={18} /> : <LightbulbOff size={18} />}
               {encendida ? 'Luz encendida' : 'Luz apagada'}
             </button>
-            <label className="btn-ghost cursor-pointer">
-              <ImagePlus size={18} /> {propia ? 'Cambiar foto' : 'Subir tu foto'}
-              <input type="file" accept="image/*" className="sr-only" onChange={(e) => subir(e.target.files[0])} />
+            <label className={`btn-hi cursor-pointer ${estado === 'cargando' ? 'opacity-70 pointer-events-none' : ''}`}>
+              {estado === 'cargando' ? <Loader2 size={18} className="animate-spin" /> : <ImagePlus size={18} />}
+              {estado === 'cargando' ? 'Preparando tu foto…' : propia ? 'Cambiar foto' : 'Subir tu foto'}
+              <input type="file" accept="image/*,.heic,.heif" className="sr-only" onChange={subir} />
             </label>
           </div>
+          {estado && estado !== 'cargando' && (
+            <p className="tool-error" role="alert">
+              <AlertTriangle size={16} className="shrink-0 mt-0.5" /> {estado}
+            </p>
+          )}
           <p className="privacy">
             <ShieldCheck size={15} /> Tu foto no se sube a ningún lado: se procesa en tu dispositivo.
           </p>
